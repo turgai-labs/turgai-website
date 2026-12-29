@@ -14,8 +14,6 @@ struct LandingPage: HTMLDocument {
     let scenes: [StoryScene]
     let world: [StoryScene]
     let servers: [StoryScene]
-    /// The pattern behind the story, going by itself, for each theme.
-    let patterns: [PartsTile]
     let skylarkPath: String
     let angles: GeometryAngles
     let structuredData: String
@@ -62,7 +60,7 @@ struct LandingPage: HTMLDocument {
         main(.class("page")) {
             SkyIntro()
 
-            Story(scenes: scenes, world: world, servers: servers, patterns: patterns)
+            Story(scenes: scenes, world: world, servers: servers)
 
             Finale()
         }
@@ -230,17 +228,12 @@ struct Story: HTML {
     /// What's in front of the app and behind it, over the same ground.
     let world: [StoryScene]
     let servers: [StoryScene]
-    let patterns: [PartsTile]
-
-    /// The tiles it takes to fill a screen, from its middle.
-    private static let places = (-1...1).flatMap { y in (-2...2).map { (x: $0, y: y) } }
 
     var body: some HTML {
         div(.class("story"), .follows(ScrollSection("story")), StoryPlayer.story(length: Chapter.length, pace: 0.26, way: .through)) {
             div(.class("behind")) {
-                div(.class("parts"), .init(name: "aria-hidden", value: "true")) {
-                    HTMLRaw(patterns.map { $0.tiles(at: Self.places) }.joined())
-                }
+                // the pattern, as one drawing that moves by itself and is repeated: the stylesheet names it
+                div(.class("parts"), .init(name: "aria-hidden", value: "true")) {}
                 div(.class("world"), .init(name: "aria-hidden", value: "true")) {
                     for scene in servers { div(.class(scene.classes)) { HTMLRaw(scene.drawing) } }
                 }
@@ -511,7 +504,6 @@ struct Website {
             scenes: try StoryScene.all("story") { try String(contentsOf: resource($0, "svg"), encoding: .utf8) },
             world: try StoryScene.all("world") { try String(contentsOf: resource($0, "svg"), encoding: .utf8) },
             servers: try StoryScene.all("servers") { try String(contentsOf: resource($0, "svg"), encoding: .utf8) },
-            patterns: patterns,
             skylarkPath: skylark.pathData,
             angles: angles,
             structuredData: try Discovery.structuredData()

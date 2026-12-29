@@ -168,8 +168,9 @@ h2 { margin: 0; font: 700 clamp(2.5rem, 4.6vw, 4.25rem)/1 var(--font-ui); letter
   background: radial-gradient(circle at .375rem, #ff5f57 .35rem, transparent .375rem), radial-gradient(circle at 1.625rem, #febc2e .35rem, transparent .375rem), radial-gradient(circle at 2.875rem, #28c840 .35rem, transparent .375rem);
 }
 /* as through a lens: what the story's about is sharp, and all the page around it goes out of focus and into the page's
-   colour, a little at first and then all. Each layer is there where it's outside what's in focus, across or down, which
-   together make a soft edge all round; the edges come from the story itself (story-focus.css), in widths of the window */
+   colour. One layer, there where it's outside what's in focus, across or down, which together make a soft edge all
+   round; the edges come from the story itself (story-focus.css), in widths of the window. It was two, a slight blur
+   nearer in and this one, which looked the same and cost a surface more, and its mask's */
 .blur {
   --l: calc(var(--edge) + var(--window) * var(--left)); --r: calc(var(--edge) + var(--window) * var(--right));
   --t: calc(var(--high) + var(--window) * var(--top)); --b: calc(var(--high) + var(--window) * var(--bottom));
@@ -178,8 +179,7 @@ h2 { margin: 0; font: 700 clamp(2.5rem, 4.6vw, 4.25rem)/1 var(--font-ui); letter
   --down: linear-gradient(to bottom, #000 calc(var(--t) - var(--soft)), rgb(0 0 0 / .85) calc(var(--t) - var(--soft) * .75), rgb(0 0 0 / .5) calc(var(--t) - var(--soft) * .5), rgb(0 0 0 / .15) calc(var(--t) - var(--soft) * .25), transparent var(--t), transparent var(--b), rgb(0 0 0 / .15) calc(var(--b) + var(--soft) * .25), rgb(0 0 0 / .5) calc(var(--b) + var(--soft) * .5), rgb(0 0 0 / .85) calc(var(--b) + var(--soft) * .75), #000 calc(var(--b) + var(--soft)));
   -webkit-mask-image: var(--across), var(--down); mask-image: var(--across), var(--down);
 }
-.near { --soft: calc(var(--window) * .06); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.far { --soft: calc(var(--window) * .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: color-mix(in srgb, var(--canvas) 74%, transparent); }
+.blur { --soft: calc(var(--window) * .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: color-mix(in srgb, var(--canvas) 74%, transparent); }
 /* the concept's screens, each as wide as --wide of the window, from its top left, and drawn in its own points */
 .screens { display: none; position: absolute; top: var(--high); left: var(--edge); font-family: var(--font-ui); --board: #F8F7F2; --on-board: #182C3B; --day: #5B6873; }
 .screen {

@@ -244,8 +244,7 @@ struct Story: HTML {
                 div(.class("world"), .init(name: "aria-hidden", value: "true")) {
                     for scene in world { div(.class(scene.classes)) { HTMLRaw(scene.drawing) } }
                 }
-                div(.class("blur near")) {}
-                div(.class("blur far")) {}
+                div(.class("blur")) {}
             }
             div(.class("chapters")) {
                 for chapter in Chapter.allCases { ChapterSection(chapter: chapter) }
@@ -493,9 +492,6 @@ struct Website {
         let skylark = try Skylark(svg: String(contentsOf: TurgaiBrandAssets.skylark, encoding: .utf8))
         // one set of tilts for the whole site, so both pages lean their stickers and flags the same way
         let angles = GeometryAngles.random
-        let patterns = try ["light", "dark"].map {
-            PartsTile(theme: $0, drawing: try String(contentsOf: resource("parts-\($0)", "html"), encoding: .utf8))
-        }
         let page = LandingPage(
             // the shared brand stylesheet first, then what only the landing page needs
             styles: try siteStyles(root: "") + "\n" + String(contentsOf: resource("story-focus", "css"), encoding: .utf8) + "\n"
@@ -515,8 +511,7 @@ struct Website {
             styles: try siteStyles(root: "../") + "\n"
                 + String(contentsOf: resource("tech", "css"), encoding: .utf8),
             skylarkPath: skylark.pathData,
-            scenes: try TechScene.all(patterns) { try String(contentsOf: resource($0, "html"), encoding: .utf8) },
-            patterns: patterns,
+            scenes: try TechScene.all { try String(contentsOf: resource($0, "html"), encoding: .utf8) },
             logos: try TechLogo.Name.allCases.map {
                 TechLogo(name: $0, drawing: try String(contentsOf: resource($0.rawValue, "svg"), encoding: .utf8))
             },

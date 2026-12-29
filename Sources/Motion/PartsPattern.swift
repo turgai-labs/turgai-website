@@ -78,8 +78,6 @@ struct PartsPattern {
                 ("", SVGRenderer.drawing(of: composition, playing: .loop)),
                 ("-still", SVGRenderer.drawing(of: composition, at: .seconds(5))),
             ]
-            try SceneSVG(composition).render()
-                .write(to: folder.appending(path: "parts-\(theme.name).html"), atomically: true, encoding: .utf8)
             for (suffix, drawing) in drawings {
                 try drawing.write(
                     to: folder.appending(path: "parts-\(theme.name)\(suffix).svg"), atomically: true, encoding: .utf8)

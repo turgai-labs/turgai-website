@@ -10,7 +10,6 @@ struct TechPage: HTMLDocument {
     let skylarkPath: String
     let scenes: [TechScene]
     /// The pattern under the page's end, going by itself, for each theme.
-    let patterns: [PartsTile]
     let logos: [TechLogo]
     let angles: GeometryAngles
 
@@ -61,7 +60,7 @@ struct TechPage: HTMLDocument {
                 }
                 div(.class("steps")) { for step in TechStep.allCases { TechStepText(step: step) } }
             }
-            TechEnding(patterns: patterns, logos: logos)
+            TechEnding(logos: logos)
         }
         HTMLRaw("<script>\(StoryPlayer.script)</script>")
         // Has only the pieces of the story that can be seen in the page.
@@ -193,43 +192,28 @@ private struct TechStepText: HTML {
     }
 }
 
-/// Blink's pattern of parts as a page holds it, a tile, in one theme.
-struct PartsTile {
-    let theme: String
-    let drawing: String
-
-    /// The tile at some places of a grid, across and up or down.
-    func tiles(at places: [(x: Int, y: Int)]) -> String {
-        places.map { "<div class=\"tile in-\(theme)\" style=\"--x:\($0.x);--y:\($0.y)\">\(drawing)</div>" }.joined()
-    }
-}
-
 /// The picture for a screen and a theme: the pattern, then the parts it's made of. The page shows the one that fits.
 struct TechScene: HTML {
     let screen: String
-    let pattern: PartsTile
+    let theme: String
     /// The pattern's parts once they stand still behind the story, and the story.
     let field: String
     let story: String
 
-    static func all(_ patterns: [PartsTile], _ read: (String) throws -> String) rethrows -> [TechScene] {
+    static func all(_ read: (String) throws -> String) rethrows -> [TechScene] {
         try ["wide", "phone"].flatMap { screen in
-            try patterns.map { pattern in
+            try ["light", "dark"].map { theme in
                 TechScene(
-                    screen: screen, pattern: pattern, field: try read("field-\(screen)-\(pattern.theme)"),
-                    story: try read("object-\(screen)-\(pattern.theme)"))
+                    screen: screen, theme: theme, field: try read("field-\(screen)-\(theme)"),
+                    story: try read("object-\(screen)-\(theme)"))
             }
         }
     }
 
-    /// The tiles of the pattern in sight.
-    private var places: [(x: Int, y: Int)] {
-        (1...3).flatMap { y in (screen == "phone" ? 2...3 : 1...3).map { (x: $0, y: y) } }
-    }
-
     var body: some HTML {
-        div(.class("\(screen) \(pattern.theme)")) {
-            HTMLRaw("<div class=\"alive\"><i>\(pattern.tiles(at: places))</i></div><div class=\"field\">\(field)</div>")
+        div(.class("\(screen) \(theme)")) {
+            // the pattern is the background of what's in `alive`: the stylesheet names it
+            HTMLRaw("<div class=\"alive\"><i></i></div><div class=\"field\">\(field)</div>")
             div(.class("soft")) {}
             div(.class("wash")) {}
             HTMLRaw(story)
@@ -267,17 +251,11 @@ struct TechLogo: HTML {
 
 /// The page's end, over the pattern again: where the idea is from, what Turgai is built on, and what runs today.
 private struct TechEnding: HTML {
-    let patterns: [PartsTile]
     let logos: [TechLogo]
-
-    /// Up its left side, and along its bottom.
-    private static let places = (0..<6).flatMap { y in (0..<(y == 0 ? 6 : 2)).map { (x: $0, y: y) } }
 
     var body: some HTML {
         section(.class("ending")) {
-            div(.class("ground"), .init(name: "aria-hidden", value: "true")) {
-                HTMLRaw(patterns.map { $0.tiles(at: Self.places) }.joined())
-            }
+            div(.class("ground"), .init(name: "aria-hidden", value: "true")) {}
             div(.class("part")) {
                 h2 { "An old idea that fits models well" }
                 div {

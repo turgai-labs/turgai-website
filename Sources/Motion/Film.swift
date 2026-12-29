@@ -80,14 +80,14 @@ struct Film {
             guard let path = svg.firstMatch(of: /<path[^>]*\sd="([^"]+)"/) else { throw CocoaError(.fileReadCorruptFile) }
             return String(path.1)
         }
-        let geist = try Typeface(name: "Geist", bytes: bytes("Motion/Geist/Geist-Latin.ttf"))
+        let geist = try Typeface(name: "Geist", bytes: bytes("Sources/Motion/Geist/Geist-Latin.ttf"))
         var logos: [String: String] = [:]
         for name in ["ollama", "anthropic", "openai", "googlegemini"] {
             logos[name] = try outline(text("Sources/Website/Resources/Logos/\(name).svg"))
         }
         return Film(
             look: Look(typeface: geist, theme: .light),
-            clock: try Typeface(name: "Archivo", bytes: bytes("Motion/Archivo/Archivo-Clock.ttf")),
+            clock: try Typeface(name: "Archivo", bytes: bytes("Sources/Motion/Archivo/Archivo-Clock.ttf")),
             code: try Typeface(name: "SF Mono", bytes: bytes("/System/Library/Fonts/SFNSMono.ttf")),
             bird: try outline(text("Website/assets/skylark.svg")), logos: logos,
             sky: try VideoAsset(name: "sky", bytes: bytes("Sources/Website/Resources/sky.mp4")), photos: try .read())

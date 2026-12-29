@@ -253,7 +253,7 @@ struct WeatherStory {
 
     /// The story on each screen in each theme, moving with the page's section of its name.
     static func write(to folder: URL) throws {
-        let font = URL(fileURLWithPath: "Motion/Geist/Geist-Latin.ttf")
+        let font = URL(fileURLWithPath: "Sources/Motion/Geist/Geist-Latin.ttf")
         let typeface = try Typeface(name: "Geist", bytes: [UInt8](try Data(contentsOf: font)))
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try (Form.allCases.map(focus) + Form.allCases.map(window) + [pattern]).joined(separator: "\n")

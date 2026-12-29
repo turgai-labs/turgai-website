@@ -1,7 +1,6 @@
 import ArgumentParser
 import BlinkCoreText
 import BlinkLayout
-import MotionInspect
 import BlinkVideo
 import Foundation
 

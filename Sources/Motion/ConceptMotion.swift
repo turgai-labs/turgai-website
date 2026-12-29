@@ -4,7 +4,7 @@ import BlinkWeb
 import Foundation
 
 /// Draws what moves on Turgai's site, and films Turgai. Run it from the repository's root:
-/// swift run --package-path Motion ConceptMotion --help
+/// swift run Motion --help
 @main
 struct ConceptMotion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(

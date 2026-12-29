@@ -6,4 +6,4 @@
 # The films as they're made: takes, mixes and renders.
 dist/
 # A local Blink to build the motion tool against, while it's worked on.
-Motion/Packages/
+Sources/Motion/Packages/

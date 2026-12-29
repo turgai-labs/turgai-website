@@ -269,8 +269,9 @@ private struct Swatch: HTML {
 
 // MARK: - Highlight
 
-/// A highlighter stroke made regular: straight edges, and the chisel's slanted ends, each end cut on its own. It may
-/// lean either way, by its own amount, with its corners softened, as no two strokes by hand are alike.
+/// A highlighter stroke made regular: straight edges, and the chisel's slanted ends, both leaning the same way, as one
+/// tip held at one angle cuts them. A stroke may lean either way, with its corners softened, as no two strokes by hand
+/// are alike.
 enum HighlightStroke {
     /// The strokes' outlines, in the order they are laid down, drawn by a generator seeded so every build draws the same.
     static func outlines(_ count: Int, seed: UInt64) -> [String] {
@@ -279,9 +280,10 @@ enum HighlightStroke {
     }
 
     private static func outline(_ random: inout Seeded) -> String {
-        // how far the top of each end sits right of its bottom, in em
-        func end() -> Double { (Bool.random(using: &random) ? 1 : -1) * Double.random(in: 0.12..<0.38, using: &random) }
-        let (left, right) = (end(), end())
+        // how far the top of each end sits right of its bottom, in em: both ends lean the same way, as the one tip that
+        // cut them was held, and nearly as far, as a hand doesn't hold it quite still
+        let lean = (Bool.random(using: &random) ? 1 : -1) * Double.random(in: 0.14..<0.34, using: &random)
+        let (left, right) = (lean, lean * Double.random(in: 0.85..<1.15, using: &random))
         let soften = Double.random(in: 0.05..<0.12, using: &random)
         let (topLeft, bottomLeft) = (max(left, 0), max(-left, 0))
         let (topRight, bottomRight) = (max(-right, 0), max(right, 0))
@@ -361,7 +363,7 @@ private struct HighlighterTeaches: HTML {
             Figure(
                 title: "Ours: the stroke made regular",
                 text:
-                    "Straight edges and the chisel’s slanted ends kept. Each end is cut on its own: it may lean either way, by its own amount, with softened corners, as no two strokes by hand are alike."
+                    "Straight edges and the chisel’s slanted ends kept. Both ends of a stroke lean the same way, as one tip held at one angle cuts them, by nearly the same amount; a stroke may lean either way, with softened corners, as no two strokes by hand are alike."
             ) {
                 div(.class("bands")) {
                     div {
